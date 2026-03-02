@@ -70,7 +70,7 @@ jobs:
         continue-on-error: true
 
       - name: 📊 Upload Bandit Report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: always()
         with:
           name: bandit-security-report
@@ -115,7 +115,7 @@ jobs:
         continue-on-error: true
 
       - name: 📊 Upload Lint Report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: always()
         with:
           name: android-lint-report
@@ -123,7 +123,7 @@ jobs:
           if-no-files-found: warn
 
       - name: 📊 Upload Build Error Reports
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: android-build-errors
@@ -177,7 +177,7 @@ jobs:
 
       - name: 📊 Upload OWASP Report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: owasp-dependency-check-report
           path: |
@@ -230,7 +230,7 @@ jobs:
           GRADLE_OPTS: "-Dorg.gradle.daemon=false -Dorg.gradle.parallel=false"
 
       - name: 📊 Upload Test Reports
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: always()
         with:
           name: test-reports
@@ -240,7 +240,7 @@ jobs:
           if-no-files-found: warn
 
       - name: 📊 Upload Build Reports (on failure)
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: build-error-reports
@@ -305,7 +305,7 @@ jobs:
           BUILD_TOOLS_VERSION: "34.0.0"
 
       - name: 📤 Upload Signed AAB
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: signed-aab
           path: ${{ steps.sign_aab.outputs.signedReleaseFile }}
@@ -320,7 +320,7 @@ jobs:
           echo "**Commit:** ${{ github.sha }}" >> release-notes.txt
 
       - name: 📄 Upload Release Notes
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: release-notes
           path: release-notes.txt
